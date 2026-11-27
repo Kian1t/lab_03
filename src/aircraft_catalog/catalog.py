@@ -17,7 +17,9 @@ class Catalog:
             raise DuplicateIDError(f"{part.id} already exists in catalog")
 
         self._items[part.id] = part
-        self._category_index.setdefault(part.category, []).append(part.id)
+        if part.category not in self._category_index:
+            self._category_index[part.category] = []
+        self._category_index[part.category].append(part.id)
         self._last_change = (part, None)
 
     def get(self, item_id: str) -> AircraftPart:
@@ -54,7 +56,9 @@ class Catalog:
 
             self._category_index.clear()
             for item in self._items.values():
-                self._category_index.setdefault(item.category, []).append(item.id)
+                if item.category not in self._category_index:
+                    self._category_index[item.category] = []
+                self._category_index[item.category].append(item.id)
 
         self._last_change = None
         return True

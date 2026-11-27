@@ -2,12 +2,7 @@ import json
 from dataclasses import asdict
 
 from .catalog import Catalog
-from .errors import (
-    CorruptedFileError,
-    DuplicateIDError,
-    IncorrectEntityError,
-    NotSupportedFormatVersionError,
-)
+from .errors import CorruptedFileError, DuplicateIDError, IncorrectEntityError, NotSupportedFormatVersionError
 from .models import AircraftPart
 
 
